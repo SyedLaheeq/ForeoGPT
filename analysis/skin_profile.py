@@ -1,6 +1,7 @@
 from .skin_features import analyze_region
 from .normalization import normalize_features
 from .quality_check import calculate_zone_quality
+import numpy as np
 
 
 
@@ -24,7 +25,11 @@ def build_skin_profile(zone_results, image):
 
 
         # Combine masks if multiple exist
-        masks = results["masks"].cpu().numpy()
+        masks = results["masks"]
+        if hasattr(masks, "detach"):
+            masks = masks.detach().cpu().numpy()
+        else:
+            masks = np.asarray(masks)
 
         combined_mask = masks.any(axis=0)
 

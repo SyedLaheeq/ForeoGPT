@@ -1,0 +1,17 @@
+{
+    "forehead": {
+        "name": "FOREO LUNA 4",
+        "purpose": "Gentle facial cleansing",
+        "reason": "A facial cleansing device designed for everyday cleansing."
+    },
+    "nose": {
+        "name": "FOREO KIWI derma",
+        "purpose": "Pore-focused care",
+        "reason": "A device designed for pore-focused care using vacuum suction."
+    },
+    "chin": {
+        "name": "FOREO UFO 3",
+        "purpose": "Hydration and LED skincare",
+        "reason": "A device combining LED, heating, cooling and massage treatments."
+    }
+}

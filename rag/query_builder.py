@@ -1,23 +1,26 @@
 
 def build_skin_query(zone, features):
     """
-    Build a knowledge-retrieval query from measured image features.
+    Build a retrieval query from the analysed facial zone.
 
-    These measurements are not clinical diagnoses.
+    Measurements are image-derived colour features, not diagnoses.
     """
 
     terms = [
         f"{zone} facial skin",
-        "skin colour measurements",
-        "brightness and redness measurements",
+        "skin appearance and colour",
         "gentle skincare guidance",
-        "FOREO product specifications and device modes",
     ]
 
-    if features.get("hsv_statistics") is not None:
-        terms.append("HSV colour statistics")
+    # Include the feature types actually produced by the analysis pipeline.
+    if features.get("hsv") is not None:
+        terms.append("HSV hue saturation and brightness characteristics")
 
-    if features.get("color_statistics") is not None:
-        terms.append("RGB colour statistics")
+    if features.get("rgb") is not None:
+        terms.append("RGB colour characteristics")
+
+    # Keep product retrieval relevant, rather than making it dominate
+    # every query.
+    terms.append("FOREO device specifications and appropriate usage")
 
     return " ".join(terms)
